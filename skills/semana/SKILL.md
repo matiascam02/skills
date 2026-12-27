@@ -1,52 +1,71 @@
 ---
 name: semana
-description: Revisión semanal de una bóveda de Obsidian o carpeta de notas que se usa como segundo cerebro. Cierra las tareas que ya están hechas, junta lo repetido en la nota que corresponde, archiva lo viejo sin borrarlo, arregla links rotos y deja una lista corta de lo que sigue. Úsala cuando escriban /semana, "revisión semanal", "ordena mi cerebro" u "ordena la bóveda".
+description: 'Revisión semanal del cerebro de la persona (sus notas de Obsidian): busca lo que se decidió y nadie anotó, cierra las tareas que ya se cumplieron, junta lo repetido en su nota, archiva lo viejo sin borrar, arregla links rotos y deja lo que sigue. Úsala con /semana, «revisión semanal», «ordena mi cerebro» u «ordena la bóveda».'
 ---
 
 # Semana
 
-Una revisión de 10 a 20 minutos que deja la bóveda al día. Trabaja sobre la bóveda
-que la persona indique; si no dice cuál, usa la carpeta actual si tiene una carpeta
-`.obsidian`, y si no, pregunta.
+Una revisión de 10 a 20 minutos que deja el cerebro al día.
 
-## 0. Reglas de la bóveda
+**Cuál.** La carpeta que diga la persona. Si no dice, esta carpeta si tiene `.obsidian/` o si
+su `AGENTS.md` o `CLAUDE.md` dice que es el cerebro; si no, el que nombran tus instrucciones
+globales; si no, pregunta. Lee primero sus reglas (`AGENTS.md` o `CLAUDE.md`): dicen dónde va
+cada cosa y qué es confidencial, y mandan sobre esta skill.
 
-Lee primero el `CLAUDE.md` o `AGENTS.md` de la bóveda: ahí están dónde va cada cosa
-y qué es confidencial. Esas reglas mandan sobre esta skill.
+Si no puedes leer la carpeta, para y dilo: la revisión no se hizo. No escribas que se hizo ni
+cambies la fecha de la próxima.
 
-## 1. Qué cambió esta semana
+## 1. Qué cambió
 
-- Si la bóveda está en git: `git log --since="7 days ago" --name-only`, más los
-  archivos modificados y nuevos de `git status`.
-- Si no: los archivos `.md` modificados en los últimos 7 días.
+- Con git: trae primero lo nuevo del servidor (`git fetch` y, si no hay choque, `git merge`);
+  después `git log --since="7 days ago" --name-only` y `git status`. Sin git: los `.md`
+  modificados en los últimos 7 días.
 - No toques `.obsidian/`: es la configuración de la app.
 
-## 2. Tareas
+## 2. Lo que nadie anotó
 
-- Marca como hecha (`- [x]`) solo la tarea que tiene prueba en las notas: un
-  resultado, una fecha, un link. Si no hay prueba, déjala abierta.
-- Separa lo que está bloqueado o esperando a otra persona, con a quién se espera.
-- Si la bóveda tiene una nota de pendientes (por ejemplo `QUEUE.md`, `Tareas.md`),
-  ese es el lugar de las tareas abiertas; lo cerrado se mueve a su tema o al archivo.
+Por cada proyecto que nombra el cerebro, búscalo en la ruta que diga la nota, junto al cerebro o
+donde la persona guarda sus proyectos (no recorras todo el equipo) y mira si hubo trabajo esta
+semana (`git -C <ruta> log --since="7 days ago" --format=%s`). Si lo hubo y el cerebro no dice en
+qué quedó, compruébalo en el proyecto y anota una línea en su nota. El título de un commit no
+prueba que algo esté en línea: si no se puede comprobar, escribe «sin comprobar». Si el proyecto
+no está en este equipo, no anotes nada: dilo al final.
 
-## 3. Orden
+## 3. Tareas
 
-- Lo mismo escrito en dos notas: déjalo en la nota dueña del tema y en la otra pon
-  un link. No crees notas de resumen nuevas.
-- Lo viejo o terminado va a la carpeta de archivo de la bóveda (`archive/`,
-  `Archivo/` o la que use). Mover, nunca borrar.
+- La lista de pendientes es la que use el cerebro (`Pendientes.md`, `Tareas.md`, `QUEUE.md`).
+- Cierra solo la tarea que tiene prueba: un resultado, una fecha, un link. Sin prueba, queda
+  abierta.
+- En lo que espera a otra persona, escribe a quién y desde cuándo.
+- Lo cerrado que valga la pena recordar pasa a la nota de su tema o al archivo.
+
+## 4. Orden
+
+- El mismo dato en dos notas: déjalo en la nota dueña y pon un link en la otra. Cambia solo la
+  línea repetida o vieja, no la redacción, y no vacíes la nota que dice quién es quién. Si los dos
+  datos chocan y no sabes cuál vale, no toques ninguno: va a las preguntas. No crees notas de
+  resumen.
+- Lo viejo o terminado va a la carpeta de archivo (`Archivo/`, `archive/` o la que use). Mover,
+  nunca borrar.
 - Arregla los links `[[...]]` que apuntan a notas movidas o renombradas.
-- Pregunta antes de mover algo importante, confidencial o que tenga más de una
-  dueña posible.
+- Si una nota tiene una contraseña, una tarjeta o una cuenta, dilo sin copiar el valor, pregunta si
+  la quitas y no subas esa nota mientras tanto. Si ya estaba subida, dile que además la cambie.
 
-## 4. Lo que sigue
+## 5. Decisiones
 
-Termina con una lista corta (cinco puntos como máximo) de lo que toca la próxima
-semana, con fecha cuando la haya. Si la bóveda tiene una nota de inicio o de
-mantenimiento, deja ahí la fecha de esta revisión; si no, no crees archivos nuevos.
+Resuelve tú lo que tenga respuesta en las notas. De lo que solo la persona sabe, o de algo
+importante o confidencial que habría que mover, pregunta lo que más cambia el resultado: tres
+preguntas como máximo, contando la de la copia en internet, numeradas al final del mensaje y con
+los datos que chocan. El resto queda como estaba y lo dices. Si una nota confidencial está entre
+las de trabajo, nómbrala sin contar lo que dice.
 
 ## Al final
 
-Cuenta en pocas líneas qué cerraste, qué moviste, qué links arreglaste y la lista
-de lo que sigue. Si la bóveda está en git, ofrece guardar los cambios (`/guardar`
-si está instalada).
+Si el cerebro tiene una nota de inicio o de mantenimiento, deja ahí la fecha de hoy y la de la
+próxima revisión; si no, no crees archivos.
+
+Guarda y sube los cambios con `guardar` si está instalada, sin pedir permiso para eso ni esperar las
+respuestas: fuera queda solo lo que depende de ellas. Si no está instalada, ofrécelo. Después manda
+un solo mensaje corto, sin repetir las tres líneas de `guardar`: qué cerraste, moviste y anotaste,
+dónde quedó la copia, lo que toca la próxima semana (cinco puntos como máximo, con fecha cuando la
+haya) y las preguntas.
